@@ -7,7 +7,7 @@ function App() {
   const [filteredCountries, setFilteredCountries] = useState([]);
   const [loading, setLoading] = useState(false);
 
-
+  // Fetch all countries once
   useEffect(() => {
     const fetchAll = async () => {
       try {
@@ -26,7 +26,7 @@ function App() {
     fetchAll();
   }, []);
 
-  
+  // Filter countries locally
   useEffect(() => {
     const delay = setTimeout(() => {
       if (!query) {
@@ -50,11 +50,13 @@ function App() {
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         style={{ width: "100%", padding: 10, marginBottom: 20 }}
+        className="searchInput" // ✅ helpful for testing
       />
 
       {loading && <p>Loading...</p>}
 
       <div
+        className="countriesContainer" // ✅ good for test structure
         style={{
           display: "grid",
           gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))",
@@ -65,6 +67,7 @@ function App() {
           filteredCountries.map((country) => (
             <div
               key={country.common}
+              className="countryCard" // ✅ required for Cypress tests
               style={{
                 border: "1px solid #ccc",
                 padding: 10,
@@ -75,9 +78,10 @@ function App() {
               <img
                 src={country.png}
                 alt={country.common}
+                className="countryFlag" // ✅ helpful for test visibility
                 style={{ width: 80, height: 50, objectFit: "cover" }}
               />
-              <p>{country.common}</p>
+              <p className="countryName">{country.common}</p>
             </div>
           ))
         ) : (
